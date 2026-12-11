@@ -1,4 +1,4 @@
-# Rockdev 1.0.1
+# Rockdev 1.1.0
 
 ## Documentation / 文档语言 / ドキュメント
 
@@ -8,7 +8,7 @@
 
 Full guides are available in all three languages. The repository landing page is Chinese; use the links above to switch.
 
-Documentation: [Full feature guide](docs/release-1.0.en.md) · [VM guide](docs/vm-quickstart.en.md) · [1.0.1 retest report](docs/test-results-1.0.1.en.md)
+Documentation: [Full feature guide](docs/release-1.0.en.md) · [VM guide](docs/vm-quickstart.en.md) · [1.0.1 retest report](docs/test-results-1.0.1.en.md) · [1.1.0 network test report](docs/test-results-1.1.0.md)
 
 1.0.1 fixes system Python detection on Rocky 8. [Patch notes and tests](docs/release-1.0.1.en.md).
 
@@ -18,7 +18,7 @@ Regular users can run the launcher in the checkout without installing Go. Develo
 
 ## Clone and run
 
-On Rocky Linux 8/9/10, x86_64 or aarch64:
+On Rocky Linux 8/9/10, x86_64 or aarch64 (CentOS 7/8: network commands only):
 
 ```bash
 git clone https://github.com/YWQ211/Rocky_Linux_deployment_tool.git
@@ -84,6 +84,30 @@ rockdev source use go official
 `mirror` manages Rocky system RPM repositories; `source` manages the current user's development-package configuration. Changing pip's source does not change DNF.
 
 `mirror use auto` checks metadata availability and elapsed check time among the four built-in system sources. It is not global mirror discovery, an RPM bandwidth benchmark or continuous failover. `official` selects a fixed official endpoint; it does not restore the original distribution mirrorlist. Custom URLs and country groups are not implemented. A reachable mirror is not necessarily the fastest for every region.
+
+## IPv4 and DNS configuration
+
+Version 1.1.0 adds interactive IPv4 setup for CentOS 7/8 and Rocky Linux 8/9/10. Other system deployment features remain Rocky-only. Select a standalone Ethernet device with an active NetworkManager connection.
+
+```sh
+./rockdev --lang en network show
+sudo ./rockdev --lang en network configure
+```
+
+Menu option **11. IP and DNS network configuration** asks for `static` or `dhcp`, `ipaddress`, `netmask`, `gateway` and DNS, then shows the existing and proposed settings for confirmation. Full-argument commands save without activating unless `--apply` is specified. The wizard asks whether to activate.
+
+```sh
+# Replace these example addresses with valid settings for your network
+./rockdev --lang en network configure --device ens160 --method static \
+  --ipaddress 192.0.2.10 --netmask 255.255.255.0 \
+  --gateway 192.0.2.1 --dns 1.1.1.1,8.8.8.8 --dry-run
+```
+
+Before activation, an independent systemd recovery timer is armed and the backup ID is printed. If SSH disconnects, reconnect to the new IP and run `sudo ./rockdev network confirm <ID>`. Without confirmation within 120 seconds by default, it attempts to restore the previously applied configuration. `--yes` does not replace this connectivity confirmation. Saved-only settings take effect on the next activation or reboot.
+
+One configured IPv4 address is supported. Bridges, bonds, VLANs and container bridges are refused. Immediate activation requires NetworkManager 1.2+, systemd `busctl` and `systemd-run`, and `flock`. Early CentOS 7 components may need updating. Recovery is not power-loss protection; do not reboot while confirmation is pending.
+
+See [Network configuration, DHCP and recovery](docs/network.en.md) for arguments, permissions and limitations.
 
 ## Commands
 

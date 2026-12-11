@@ -1,5 +1,13 @@
 # Changes
 
+## 1.1.0 — 2026-12-11
+
+- Add interactive IPv4 configuration: static address, netmask, gateway, DNS and DHCP.
+- Add `network show`, `configure`, `confirm` and `rollback`, with root checks and previews.
+- Scope network support to CentOS 7/8 and Rocky 8/9/10 without changing package deployment gates.
+- Save without activation by default; explicit activation uses an independent systemd recovery timer and the actually applied NetworkManager configuration.
+- Add Chinese, English and Japanese network guides and prompts.
+
 ## 1.0.1 — 2026-11-02
 
 - Recognize Rocky 8 system Python when standard entrypoints resolve to `/usr/libexec/platform-python3.6`; continue rejecting custom runtimes.

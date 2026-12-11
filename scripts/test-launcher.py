@@ -164,6 +164,19 @@ exec /usr/bin/stat "$@"
         self.assertNotEqual(self.run_cli(TEST_ARCH="armv7l").returncode, 0)
         self.assertEqual(self.downloads(), [])
 
+    def test_centos_network_entrypoint(self):
+        for version in ["7.9", "8.5"]:
+            with self.subTest(version=version):
+                self.os_file.write_text('ID=centos\nVERSION_ID="' + version + '"\n')
+                r = self.run_cli()
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn("PAYLOAD-amd64", r.stdout)
+
+    def test_reject_unsupported_centos(self):
+        self.os_file.write_text('ID=centos\nVERSION_ID="9"\n')
+        self.assertNotEqual(self.run_cli().returncode, 0)
+        self.assertEqual(self.downloads(), [])
+
     def test_network_failure_never_executes(self):
         r = self.run_cli(TEST_NETWORK_FAIL="1")
         self.assertNotEqual(r.returncode, 0)

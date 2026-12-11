@@ -51,10 +51,15 @@ jobs:
           fi
           cat > /tmp/rockdev-release-notes.md <<'NOTES'
           Clone the repository and run ./rockdev on Rocky Linux. No Go installation is required.
+          Network commands also support CentOS 7/8 with an active NetworkManager Ethernet connection.
+          Version 1.1.0 adds static IPv4, netmask, gateway, DNS and DHCP setup.
+          Save-only is the default. --apply uses an independent systemd rollback timer; confirm connectivity separately.
           The launcher downloads this fixed release and verifies its repository-pinned SHA256.
           Linux amd64 and arm64 binaries are included. Select --lang zh, en or ja.
           Rockdev is MIT licensed; Go runtime notices are included in THIRD_PARTY_NOTICES.
           Deployment tests: Rocky 8.10 and 9.8 x86_64. ARM64 is cross-built only.
+          Network integration: Rocky 10.2 x86_64 using an isolated veth and DHCP namespace.
+          CentOS 7/8 and Rocky 8/9 network operations have not been tested on full VMs.
           NOTES
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
             -f "ref=refs/tags/v$version" -f "sha=$GITHUB_SHA"

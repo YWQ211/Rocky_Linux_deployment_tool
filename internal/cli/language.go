@@ -43,6 +43,11 @@ func (a *App) selectLanguage(args []string) ([]string, error) {
 }
 func (a *App) helpText() string {
 	extra := `  rockdev env check [python|java|go|node|build...]
+	  rockdev network show
+	  rockdev network configure [--device <NIC> --method static|dhcp]
+	  rockdev network configure --device <NIC> --method static --ipaddress <IP> --netmask <MASK> --gateway <GW> --dns <DNS,...> [--apply] [--timeout 120] [--dry-run] [--yes]
+	  rockdev network confirm <backup-ID>
+	  rockdev network rollback <backup-ID>
   rockdev env install python --venv <absolute-path>
   rockdev env install <presets...> [--update] [--yes] [--dry-run]
   rockdev source list [pip|npm|maven|go]

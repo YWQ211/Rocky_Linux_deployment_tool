@@ -880,9 +880,9 @@
     "JSON の区切り文字が無効です"
   ],
   [
-    "\nRockdev 1.0\n  1. 系统检查\n  2. 镜像检测与切换\n  3. 创建按需 RPM 仓库\n  4. 安装开发环境\n  5. 查看开发环境\n  6. 恢复镜像配置备份\n  7. 环境健康检查\n  8. 开发包源配置\n  9. 配置清单部署\n  10. 离线包导出或导入\n  0. 退出",
-    "\nRockdev 1.0\n  1. System check\n  2. Check or switch mirrors\n  3. Create local RPM repository\n  4. Install development environments\n  5. List development environments\n  6. Restore mirror configuration\n  7. Environment health checks\n  8. Developer package sources\n  9. Deployment profiles\n  10. Offline bundle export/import\n  0. Exit",
-    "\nRockdev 1.0\n  1. システム確認\n  2. ミラー確認・変更\n  3. ローカル RPM リポジトリ作成\n  4. 開発環境のインストール\n  5. 開発環境の一覧\n  6. ミラー設定の復元\n  7. 開発環境の診断\n  8. 開発パッケージの取得元\n  9. 設定によるデプロイ\n  10. オフラインパッケージ入出力\n  0. 終了"
+    "\nRockdev 1.0\n  1. 系统检查\n  2. 镜像检测与切换\n  3. 创建按需 RPM 仓库\n  4. 安装开发环境\n  5. 查看开发环境\n  6. 恢复镜像配置备份\n  7. 环境健康检查\n  8. 开发包源配置\n  9. 配置清单部署\n  10. 离线包导出或导入\n  11. IP 与 DNS 网络配置\n  0. 退出",
+    "\nRockdev 1.0\n  1. System check\n  2. Check or switch mirrors\n  3. Create local RPM repository\n  4. Install development environments\n  5. List development environments\n  6. Restore mirror configuration\n  7. Environment health checks\n  8. Developer package sources\n  9. Deployment profiles\n  10. Offline bundle export/import\n  11. IP and DNS network configuration\n  0. Exit",
+    "\nRockdev 1.0\n  1. システム確認\n  2. ミラー確認・変更\n  3. ローカル RPM リポジトリ作成\n  4. 開発環境のインストール\n  5. 開発環境の一覧\n  6. ミラー設定の復元\n  7. 開発環境の診断\n  8. 開発パッケージの取得元\n  9. 設定によるデプロイ\n  10. オフラインパッケージ入出力\n  11. IP・DNS のネットワーク設定\n  0. 終了"
   ],
   [
     "清单键名必须使用小写：%s",
@@ -898,5 +898,275 @@
     "清单嵌套过深",
     "Profile nesting is too deep",
     "設定の入れ子が深すぎます"
+  ],
+  [
+    "以太网卡名称: ",
+    "Ethernet device: ",
+    "イーサネットのデバイス名: "
+  ],
+  [
+    "IPv4 模式 (static/dhcp): ",
+    "IPv4 method (static/dhcp): ",
+    "IPv4 の方式 (static/dhcp): "
+  ],
+  [
+    "IPv4 地址（IP 或 IP/前缀）: ",
+    "IPv4 address (IP or IP/prefix): ",
+    "IPv4 アドレス（IP または IP/プレフィックス）: "
+  ],
+  [
+    "子网掩码（255.255.255.0 或 24）: ",
+    "Netmask (255.255.255.0 or 24): ",
+    "サブネットマスク（255.255.255.0 または 24）: "
+  ],
+  [
+    "网关（留空表示不设置默认网关）: ",
+    "Gateway (blank for no default gateway): ",
+    "ゲートウェイ（空欄でデフォルト経路なし）: "
+  ],
+  [
+    "DNS IPv4 地址（逗号分隔；DHCP 留空使用自动 DNS）: ",
+    "DNS IPv4 servers (comma separated; DHCP: blank uses automatic DNS): ",
+    "DNS の IPv4 アドレス（カンマ区切り、DHCP で空欄なら自動取得）: "
+  ],
+  [
+    "立即生效？SSH 可能断开。否则只保存，稍后激活。[y/N] ",
+    "Activate now? SSH may disconnect. Otherwise save for later activation. [y/N] ",
+    "すぐに適用しますか？SSH が切断される場合があります。それ以外は保存のみ。[y/N] "
+  ],
+  [
+    "保存此网络配置？[y/N] ",
+    "Save this network configuration? [y/N] ",
+    "このネットワーク設定を保存しますか？[y/N] "
+  ],
+  [
+    "网络操作完成。",
+    "Network operation completed.",
+    "ネットワーク操作が完了しました。"
+  ],
+  [
+    "网络计划：网卡=%s 模式=%s 地址=%s 网关=%s DNS=%s\n",
+    "Network plan: device=%s method=%s address=%s gateway=%s DNS=%s\n",
+    "ネットワーク設定: デバイス=%s 方式=%s アドレス=%s ゲートウェイ=%s DNS=%s\n"
+  ],
+  [
+    "当前连接：%s；IPv4 模式=%s 地址=%s 网关=%s DNS=%s\n",
+    "Current profile: %s; IPv4 method=%s address=%s gateway=%s DNS=%s\n",
+    "現在の接続: %s; IPv4 方式=%s アドレス=%s ゲートウェイ=%s DNS=%s\n"
+  ],
+  [
+    "仅预览：未执行命令、未写文件、未修改网络。",
+    "Preview only: no commands, files or network changes.",
+    "プレビューのみ。コマンド実行、ファイル変更、ネットワーク変更はありません。"
+  ],
+  [
+    "激活可能中断 SSH。请在 %d 秒内从新 IP 确认，否则将恢复原 IPv4 配置。\n",
+    "Activation may disconnect SSH. Confirm from the new IP within %d seconds or the original IPv4 configuration will be restored.\n",
+    "適用すると SSH が切断される場合があります。%d 秒以内に新しい IP から確定しないと、元の IPv4 設定に戻ります。\n"
+  ],
+  [
+    "仅保存：当前网络不变。新配置将在下次激活或重启时生效。",
+    "Save only: the active network is unchanged. The new settings take effect on next activation or reboot.",
+    "保存のみ。現在のネットワークは変わりません。次回の接続有効化または再起動時に反映されます。"
+  ],
+  [
+    "网络备份 ID：%s\n",
+    "Network backup ID: %s\n",
+    "ネットワークのバックアップ ID: %s\n"
+  ],
+  [
+    "检查连接和 DNS 后，运行此命令保留配置：sudo ./rockdev network confirm %s\n",
+    "Check connectivity and DNS, then keep the change with: sudo ./rockdev network confirm %s\n",
+    "接続と DNS を確認してから、次のコマンドで確定してください: sudo ./rockdev network confirm %s\n"
+  ],
+  [
+    "网络配置要求 CentOS 7/8 或 Rocky 8/9/10，x86_64/aarch64；当前 %s/%s/%s/%s",
+    "Network configuration requires CentOS 7/8 or Rocky 8/9/10, x86_64/aarch64; got %s/%s/%s/%s",
+    "ネットワーク設定は CentOS 7/8 または Rocky 8/9/10、x86_64/aarch64 が必要です。現在: %s/%s/%s/%s"
+  ],
+  [
+    "无效的单播 IPv4 地址：%s",
+    "Invalid unicast IPv4 address: %s",
+    "無効なユニキャスト IPv4 アドレス: %s"
+  ],
+  [
+    "无效的以太网卡名称：%s",
+    "Invalid Ethernet device: %s",
+    "無効なイーサネットデバイス: %s"
+  ],
+  [
+    "网络模式必须为 static 或 dhcp",
+    "Network method must be static or dhcp",
+    "ネットワークの方式は static または dhcp を指定してください"
+  ],
+  [
+    "DHCP 不能同时指定静态 IP、掩码或网关",
+    "DHCP cannot be combined with static IP, netmask or gateway",
+    "DHCP と静的 IP、サブネットマスク、ゲートウェイは併用できません"
+  ],
+  [
+    "静态 IPv4 至少需要一个 DNS 服务器",
+    "Static IPv4 requires at least one DNS server",
+    "静的 IPv4 には DNS サーバーを一つ以上指定してください"
+  ],
+  [
+    "无效的 IPv4 前缀：%s",
+    "Invalid IPv4 prefix: %s",
+    "無効な IPv4 プレフィックス: %s"
+  ],
+  [
+    "无效或不连续的 IPv4 掩码：%s",
+    "Invalid contiguous IPv4 netmask: %s",
+    "無効または非連続の IPv4 サブネットマスク: %s"
+  ],
+  [
+    "掩码与 IPv4 前缀冲突，或超出 1..32 范围",
+    "Netmask conflicts with IPv4 prefix or is outside 1..32",
+    "サブネットマスクが IPv4 プレフィックスと矛盾しているか、1..32 の範囲外です"
+  ],
+  [
+    "请提供子网掩码或 IPv4 CIDR 前缀（1..32）",
+    "Provide a netmask or an IPv4 CIDR prefix (1..32)",
+    "サブネットマスクまたは IPv4 CIDR プレフィックス（1..32）を指定してください"
+  ],
+  [
+    "IP 地址为网段地址或广播地址",
+    "IP address is the subnet network or broadcast address",
+    "IP アドレスがサブネットのネットワークアドレスまたはブロードキャストアドレスです"
+  ],
+  [
+    "网关必须是同一子网内的另一个主机地址",
+    "Gateway must be a different host in the same subnet",
+    "ゲートウェイは同じサブネット内の別のホストを指定してください"
+  ],
+  [
+    "nmcli 对 %s 返回了非预期格式",
+    "Unexpected nmcli output for %s",
+    "%s に対する nmcli 出力が想定外の形式です"
+  ],
+  [
+    "该网卡有多个活动连接，请手动配置",
+    "Multiple active profiles on device; configure it manually",
+    "複数の接続が有効です。手動で設定してください"
+  ],
+  [
+    "请选择具有活动 NetworkManager 以太网连接的网卡",
+    "Select a device with an active NetworkManager Ethernet profile",
+    "NetworkManager のイーサネット接続が有効なデバイスを選択してください"
+  ],
+  [
+    "仅支持独立以太网连接；桥接、bond、VLAN 及从属端口请手动配置",
+    "Only standalone Ethernet profiles are supported; bridges, bonds, VLANs and ports require manual configuration",
+    "単独のイーサネット接続のみ対応します。ブリッジ、bond、VLAN、従属ポートは手動設定が必要です"
+  ],
+  [
+    "存在尚未确认的网络变更，请先确认或恢复",
+    "An unconfirmed network change exists; confirm or rollback it first",
+    "未確定の変更があります。先に確定または復元してください"
+  ],
+  [
+    "回退超时必须在 60 至 600 秒之间",
+    "Rollback timeout must be between 60 and 600 seconds",
+    "復元までの時間は 60～600 秒で指定してください"
+  ],
+  [
+    "网络快照与所选网卡不匹配",
+    "Network snapshot does not match the selected device",
+    "ネットワークのスナップショットが選択したデバイスと一致しません"
+  ],
+  [
+    "网络快照不完整",
+    "Incomplete network snapshot",
+    "ネットワークのスナップショットが不完全です"
+  ],
+  [
+    "预览后网络配置已变化，请重试",
+    "Network profile changed since preview; retry",
+    "プレビュー後にネットワーク設定が変わりました。やり直してください"
+  ],
+  [
+    "无法建立回退定时器，网络未修改：%w",
+    "Rollback timer could not be armed; network unchanged: %w",
+    "復元タイマーを設定できませんでした。ネットワークは変更されていません: %w"
+  ],
+  [
+    "网络更新失败；备份 ID %s：%w",
+    "Network update failed; backup ID %s: %w",
+    "ネットワーク設定の更新に失敗しました。バックアップ ID %s: %w"
+  ],
+  [
+    "激活失败，自动回退仍已设置；备份 ID %s：%w",
+    "Activation failed; automatic rollback remains armed, backup ID %s: %w",
+    "有効化に失敗しました。自動復元は設定済みです。バックアップ ID %s: %w"
+  ],
+  [
+    "无效的网络备份 ID",
+    "Invalid network backup ID",
+    "無効なネットワークのバックアップ ID"
+  ],
+  [
+    "没有此 ID 的待确认变更，可能已回退",
+    "No pending change with this ID; it may already have rolled back",
+    "この ID の未確定の変更はありません。すでに復元された可能性があります"
+  ],
+  [
+    "活动连接已变化，拒绝确认",
+    "Active profile changed; refusing confirmation",
+    "有効な接続が変わったため、確定できません"
+  ],
+  [
+    "激活后网络配置已变化，拒绝确认",
+    "Network profile changed since activation; refusing confirmation",
+    "有効化後に設定が変わったため、確定できません"
+  ],
+  [
+    "请使用 network show、configure、confirm <ID> 或 rollback <ID>",
+    "Use network show, configure, confirm <ID> or rollback <ID>",
+    "network show、configure、confirm <ID>、rollback <ID> を使用してください"
+  ],
+  [
+    "网络命令包含多余参数",
+    "Unexpected network command arguments",
+    "ネットワークコマンドに余分な引数があります"
+  ],
+  [
+    "预览需指定 --device 和 --method；静态模式还需 IP 及 DNS",
+    "Dry-run requires --device and --method; static mode also requires IP and DNS",
+    "プレビューには --device と --method、静的設定には IP と DNS も必要です"
+  ],
+  [
+    "网络输入已结束，未做修改",
+    "Network input ended; no changes made",
+    "入力が終了しました。設定は変更されていません"
+  ],
+  [
+    "网络状态目录必须是绝对路径",
+    "Network state directory must be absolute",
+    "ネットワーク状態のディレクトリは絶対パスで指定してください"
+  ],
+  [
+    "不安全的网络状态目录：%s",
+    "Unsafe network state directory: %s",
+    "安全でないネットワーク状態ディレクトリ: %s"
+  ],
+  [
+    "网络状态目录必须属于当前用户，权限为 0700",
+    "Network state directory must be owned by the current user with mode 0700",
+    "ネットワーク状態ディレクトリは現在のユーザーが所有し、権限は 0700 にしてください"
+  ],
+  [
+    "不安全的网络备份目录",
+    "Unsafe network backup directory",
+    "安全でないネットワークバックアップディレクトリ"
+  ],
+  [
+    "不安全的网络备份文件",
+    "Unsafe network backup file",
+    "安全でないネットワークバックアップファイル"
+  ],
+  [
+    "无法读取实际已应用的 IPv4 配置，网络未修改：%w",
+    "Cannot capture applied IPv4 configuration; network unchanged: %w",
+    "適用済み IPv4 設定を取得できませんでした。ネットワークは変更されていません: %w"
   ]
 ]

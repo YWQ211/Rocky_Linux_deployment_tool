@@ -1,4 +1,4 @@
-# Rockdev 1.0.1
+# Rockdev 1.1.0
 
 ## ドキュメント / 文档语言 / Documentation
 
@@ -8,7 +8,7 @@
 
 3 言語とも完全な説明があります。リポジトリのトップページは中国語です。上記のリンクで切り替えてください。
 
-ドキュメント：[機能の詳細](docs/release-1.0.ja.md) · [VM 操作手順](docs/vm-quickstart.ja.md) · [1.0.1 再検証結果](docs/test-results-1.0.1.ja.md)
+ドキュメント：[機能の詳細](docs/release-1.0.ja.md) · [VM 操作手順](docs/vm-quickstart.ja.md) · [1.0.1 再検証結果](docs/test-results-1.0.1.ja.md) · [1.1.0 ネットワーク検証結果](docs/test-results-1.1.0.md)
 
 1.0.1 で Rocky 8 のシステム Python 判定を修正しました。[変更点と再検証](docs/release-1.0.1.ja.md)。
 
@@ -18,7 +18,7 @@ Rocky Linux 向けの Go 製 CLI ツールです。システム確認、パッ�
 
 ## クローンして実行
 
-Rocky Linux 8/9/10、x86_64 または aarch64 上で実行します。
+Rocky Linux 8/9/10 の x86_64/aarch64 上で実行します（CentOS 7/8 はネットワークコマンドのみ）。
 
 ```bash
 git clone https://github.com/YWQ211/Rocky_Linux_deployment_tool.git
@@ -84,6 +84,30 @@ rockdev source use go official
 `mirror` は Rocky のシステム RPM、`source` は現在のユーザーの開発パッケージ設定を管理します。pip の取得先を変更しても DNF の設定は変わりません。
 
 `mirror use auto` は組み込みのシステム取得先 4 種でメタデータの到達性と確認時間を比較します。世界中のミラーの検出、RPM 帯域の測定、継続的な障害切替ではありません。`official` は固定の公式 URL で、元の mirrorlist の復元とは異なります。任意 URL や国別グループの機能はありません。到達可能なミラーがどの地域でも最速とは限りません。
+
+## IPv4・DNS の設定
+
+1.1.0 で対話式 IPv4 設定を追加しました。ネットワーク機能は CentOS 7/8 と Rocky Linux 8/9/10 に対応し、他のシステムデプロイ機能は Rocky 専用です。NetworkManager の有効な接続を持つ単独のイーサネットデバイスを選択します。
+
+```sh
+./rockdev --lang ja network show
+sudo ./rockdev --lang ja network configure
+```
+
+メニュー **11. IP・DNS のネットワーク設定** で `static` または `dhcp`、`ipaddress`、`netmask`、`gateway`、DNS を入力し、既存設定と変更内容を確認します。引数をすべて指定した場合は、`--apply` がなければ保存のみです。対話式では即時有効化するかを確認します。
+
+```sh
+# 例示のアドレスを実際のネットワーク設定に置き換えてください
+./rockdev --lang ja network configure --device ens160 --method static \
+  --ipaddress 192.0.2.10 --netmask 255.255.255.0 \
+  --gateway 192.0.2.1 --dns 1.1.1.1,8.8.8.8 --dry-run
+```
+
+有効化前に独立した systemd 復元タイマーを設定し、バックアップ ID を表示します。SSH が切断されたら新しい IP に再接続し、`sudo ./rockdev network confirm <ID>` を実行します。既定では 120 秒以内に確定しないと、変更前の適用済み設定の復元を試みます。`--yes` はこの接続確認を省略しません。保存のみの変更は次回有効化または再起動時に反映されます。
+
+単一 IPv4 アドレスに対応し、ブリッジ、bond、VLAN、コンテナ用ブリッジは拒否します。即時有効化には NetworkManager 1.2 以降、systemd の `busctl` と `systemd-run`、`flock` が必要です。初期の CentOS 7 では更新が必要な場合があります。電源断からの復元機構ではないため、未確定のまま再起動しないでください。
+
+詳細は [引数・DHCP・権限・バックアップ・復元](docs/network.ja.md) を参照してください。
 
 ## コマンド
 

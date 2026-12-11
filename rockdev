@@ -9,9 +9,13 @@ die() { printf 'rockdev: %s\n' "$*" >&2; exit 1; }
 [ "$(uname -s)" = Linux ] || die 'System deployment requires Rocky Linux.'
 [ -r "$OS_RELEASE_FILE" ] || die 'Cannot read /etc/os-release.'
 os_value() { awk -F= -v key="$1" '$1 == key {gsub(/["\047]/, "", $2); print $2; exit}' "$OS_RELEASE_FILE"; }
-[ "$(os_value ID)" = rocky ] || die 'Only Rocky Linux is supported.'
+os_id=$(os_value ID)
 os_version=$(os_value VERSION_ID)
-printf '%s\n' "$os_version" | grep -Eq '^(8|9|10)(\.[0-9]+)*$' || die 'Supported Rocky versions: 8, 9, 10.'
+case "$os_id" in
+    rocky) printf '%s\n' "$os_version" | grep -Eq '^(8|9|10)(\.[0-9]+)*$' || die 'Supported Rocky versions: 8, 9, 10.' ;;
+    centos) printf '%s\n' "$os_version" | grep -Eq '^(7|8)(\.[0-9]+)*$' || die 'Supported CentOS versions: 7, 8 (network commands only).' ;;
+    *) die 'Only Rocky Linux or CentOS 7/8 network commands are supported.' ;;
+esac
 case "$(uname -m)" in
     x86_64|amd64) arch=amd64 ;;
     aarch64|arm64) arch=arm64 ;;

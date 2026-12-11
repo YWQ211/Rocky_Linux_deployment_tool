@@ -17,7 +17,7 @@ import (
 	"rockdev/internal/core"
 )
 
-const Version = "1.0.1"
+const Version = "1.1.0"
 const help = `rockdev 0.1.0 — Rocky Linux 环境初始化工具
 
 用法（无参数打开交互菜单）：
@@ -46,6 +46,7 @@ type App struct {
 	Detect            func() (core.System, error)
 	CheckRoot, HasDNF func() bool
 	Manager           core.Manager
+	Network           *core.NetworkManager
 	input             *bufio.Reader
 }
 
@@ -151,6 +152,9 @@ func (a *App) Run(ctx context.Context, args []string) (resultErr error) {
 	if len(args) == 1 && (args[0] == "version" || args[0] == "--version") {
 		fmt.Fprintln(a.Out, Version)
 		return nil
+	}
+	if args[0] == "network" {
+		return a.networkCommand(ctx, args[1:])
 	}
 	pos, o, err := parse(args)
 	if err != nil {

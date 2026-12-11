@@ -1,4 +1,4 @@
-# Rockdev 1.0.1
+# Rockdev 1.1.0
 
 ## 文档语言 / Documentation / ドキュメント
 
@@ -8,7 +8,7 @@
 
 三种语言均有完整说明。GitHub 首页保留中文，请通过上方入口切换。
 
-文档：[完整功能说明](docs/release-1.0.md) · [操作指南](docs/vm-quickstart.md) · [1.0.1 复测报告](docs/test-results-1.0.1.md)
+文档：[完整功能说明](docs/release-1.0.md) · [操作指南](docs/vm-quickstart.md) · [1.0.1 复测报告](docs/test-results-1.0.1.md) · [1.1.0 网络测试报告](docs/test-results-1.1.0.md)
 
 1.0.1 修复 Rocky 8 系统 Python 路径误判。[补丁说明与复测](docs/release-1.0.1.md)。
 
@@ -18,7 +18,7 @@
 
 ## 克隆后直接使用
 
-在 Rocky Linux 8/9/10、x86_64 或 aarch64 上：
+在 Rocky Linux 8/9/10、x86_64 或 aarch64 上（CentOS 7/8 仅限网络命令）：
 
 ```bash
 git clone https://github.com/YWQ211/Rocky_Linux_deployment_tool.git
@@ -81,6 +81,30 @@ rockdev source use go official
 这里有两类配置：`mirror` 管理 Rocky 的系统 RPM 源，`source` 管理当前用户的开发包配置。切换 pip 源不会改变 DNF 源。
 
 `mirror use auto` 只在上述四个系统源中检查元数据可用性并比较检查耗时，不是全球镜像发现、RPM 下载带宽测试或持续故障切换。`official` 是固定官方地址，与恢复系统原始 mirrorlist 不是一回事。当前没有自定义 URL 或按国家分组功能；某个镜像可用不代表对所有地区都最快。
+
+## IP 与 DNS 网络配置
+
+1.1.0 新增交互式 IPv4 网络配置。网络命令支持 CentOS 7/8 和 Rocky Linux 8/9/10；其他系统部署功能仍限 Rocky。需要 NetworkManager 管理的独立以太网活动连接。
+
+```sh
+./rockdev network show
+sudo ./rockdev network configure
+```
+
+在菜单选择 **11. IP 与 DNS 网络配置**，填写 `static` 或 `dhcp`、`ipaddress`、`netmask`、`gateway` 和 DNS。先显示旧配置及变更，再确认。完整参数方式默认只保存，`--apply` 才立即激活；交互模式会询问。
+
+```sh
+# 文档示例地址，使用时换成你的网络参数；预览不会改网卡
+./rockdev network configure --device ens160 --method static \
+  --ipaddress 192.0.2.10 --netmask 255.255.255.0 \
+  --gateway 192.0.2.1 --dns 1.1.1.1,8.8.8.8 --dry-run
+```
+
+立即激活前先建立 systemd 回退定时器，并打印备份 ID。SSH 若断开，从新地址连接后运行 `sudo ./rockdev network confirm <ID>`；默认 120 秒内不确认则尝试恢复实际已应用的原配置。`--yes` 不代替这次连接确认。仅保存的修改会在下次激活或重启时生效。
+
+支持单个 IPv4 地址；拒绝桥接、bond、VLAN 和容器网桥。`--apply` 要求 NetworkManager 1.2+、systemd 的 `busctl`、`systemd-run` 及 `flock`。早期 CentOS 7 组件可能需要更新。回退不是掉电保护，待确认期间不要重启。
+
+详细说明：[参数、DHCP、权限、备份和恢复](docs/network.md) · [English](docs/network.en.md) · [日本語](docs/network.ja.md)。
 
 ## 命令
 
