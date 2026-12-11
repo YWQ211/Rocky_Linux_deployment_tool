@@ -98,9 +98,14 @@ if ! valid_binary "$binary"; then
     trap cleanup EXIT
     trap 'exit 1' HUP INT TERM
     if command -v curl >/dev/null 2>&1; then
-        curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' \
-            --tlsv1.2 --connect-timeout 10 --max-time 180 --output "$tmp_dir/$asset" "$url" ||
-            die 'Download failed. Check network access and whether this Release is published.'
+        curl_download() {
+            curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' \
+                --tlsv1.2 --connect-timeout 10 --max-time 90 "$@" --output "$tmp_dir/$asset" "$url"
+        }
+        if ! curl_download; then
+            printf 'rockdev: retrying the fixed Release download using HTTP/1.1.\n' >&2
+            curl_download --http1.1 || die 'Download failed. Check network access and whether this Release is published.'
+        fi
     elif command -v wget >/dev/null 2>&1; then
         wget --https-only --max-redirect=5 --timeout=30 --tries=2 -O "$tmp_dir/$asset" "$url" ||
             die 'Download failed. Check network access and whether this Release is published.'

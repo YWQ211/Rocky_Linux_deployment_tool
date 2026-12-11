@@ -31,3 +31,10 @@ func TestNetworkRejectsInvalidBeforeAccess(t *testing.T) {
 		}
 	}
 }
+
+func TestNetworkRecoveryCommandIncludesQuotedExecutable(t *testing.T) {
+	got := networkRecoveryCommand("/opt/my tools/rockdev's", "confirm", "abc")
+	if got != "sudo '/opt/my tools/rockdev'\"'\"'s' network confirm abc" {
+		t.Fatal(got)
+	}
+}

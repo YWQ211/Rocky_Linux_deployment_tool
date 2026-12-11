@@ -1,4 +1,4 @@
-# Rockdev 1.1.0
+# Rockdev 1.1.1
 
 ## Documentation / 文档语言 / ドキュメント
 
@@ -38,6 +38,8 @@ sudo ./rockdev env install python go
 Cached executables are verified on every run and can start without a network connection. Package installation still needs network access or an offline repository. User cache defaults to `~/.cache/rockdev/`, with an absolute `XDG_CACHE_HOME` supported. Root/sudo uses `/var/cache/rockdev/` instead of executing a user cache. Cache paths must be real, owned directories, not symlinks or shared directories writable by other users.
 
 Automatic downloads require a publicly accessible repository and a published matching Release. Private Git clone credentials are not passed to the downloader; for a 404, check repository and Release visibility. Local source builds remain available.
+
+A failed download is retried once from the same fixed URL using HTTP/1.1, for networks with unreliable HTTP/2 transfers.
 
 ## Run
 

@@ -1168,5 +1168,10 @@
     "无法读取实际已应用的 IPv4 配置，网络未修改：%w",
     "Cannot capture applied IPv4 configuration; network unchanged: %w",
     "適用済み IPv4 設定を取得できませんでした。ネットワークは変更されていません: %w"
+  ],
+  [
+    "检查连接和 DNS 后，运行此命令保留配置：%s\n",
+    "Check connectivity and DNS, then keep the change with: %s\n",
+    "接続と DNS を確認してから、次のコマンドで確定してください: %s\n"
   ]
 ]

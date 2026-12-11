@@ -1,5 +1,10 @@
 # Changes
 
+## 1.1.1 — 2026-12-11
+
+- Retry failed Release downloads once using HTTP/1.1 for networks where curl's HTTP/2 transfer fails.
+- Print the executable's actual path in network recovery commands so standalone Release binaries work from another directory.
+
 ## 1.1.0 — 2026-12-11
 
 - Add interactive IPv4 configuration: static address, netmask, gateway, DNS and DHCP.

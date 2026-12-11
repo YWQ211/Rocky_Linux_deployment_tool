@@ -6,12 +6,17 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"os"
 	"path/filepath"
 	"strings"
 
 	"rockdev/internal/core"
 	"rockdev/internal/i18n"
 )
+
+func networkRecoveryCommand(executable, action, id string) string {
+	return "sudo '" + strings.ReplaceAll(executable, "'", "'\"'\"'") + "' network " + action + " " + id
+}
 
 func (a *App) networkManager() core.NetworkManager {
 	if a.Network != nil {
@@ -173,10 +178,14 @@ func (a *App) networkCommand(ctx context.Context, args []string) error {
 		}
 	}
 	n.Prepared = func(id string) {
+		executable, e := os.Executable()
+		if e != nil {
+			executable = "./rockdev"
+		}
 		fmt.Fprintf(a.Out, a.tr("Network backup ID: %s\n"), id)
-		fmt.Fprintf(a.Out, "  sudo ./rockdev network rollback %s\n", id)
+		fmt.Fprintln(a.Out, "  "+networkRecoveryCommand(executable, "rollback", id))
 		if apply {
-			fmt.Fprintf(a.Out, a.tr("Check connectivity and DNS, then keep the change with: sudo ./rockdev network confirm %s\n"), id)
+			fmt.Fprintf(a.Out, a.tr("Check connectivity and DNS, then keep the change with: %s\n"), networkRecoveryCommand(executable, "confirm", id))
 		}
 	}
 	id, err := n.Configure(ctx, before, c, apply, timeout)

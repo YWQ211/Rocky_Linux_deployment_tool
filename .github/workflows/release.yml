@@ -53,6 +53,7 @@ jobs:
           Clone the repository and run ./rockdev on Rocky Linux. No Go installation is required.
           Network commands also support CentOS 7/8 with an active NetworkManager Ethernet connection.
           Version 1.1.0 adds static IPv4, netmask, gateway, DNS and DHCP setup.
+          Version 1.1.1 retries failed downloads using HTTP/1.1 and prints the executable path for recovery commands.
           Save-only is the default. --apply uses an independent systemd rollback timer; confirm connectivity separately.
           The launcher downloads this fixed release and verifies its repository-pinned SHA256.
           Linux amd64 and arm64 binaries are included. Select --lang zh, en or ja.

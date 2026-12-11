@@ -53,12 +53,13 @@ class LauncherTests(unittest.TestCase):
             sums.append(hashlib.sha256(payload.encode()).hexdigest() + "  " + name)
         (self.repo / "release/SHA256SUMS").write_text("\n".join(sums) + "\n")
         self.stub("uname", 'case "$1" in -s) echo "${TEST_OS:-Linux}";; -m) echo "${TEST_ARCH:-x86_64}";; *) exit 1;; esac\n')
-        self.stub("curl", '''out=; url=
+        self.stub("curl", '''out=; url=; http1=0
 while [ "$#" -gt 0 ]; do
- case "$1" in --output) out=$2; shift 2;; *) url=$1; shift;; esac
+ case "$1" in --output) out=$2; shift 2;; --http1.1) http1=1; shift;; *) url=$1; shift;; esac
 done
 printf '%s\\n' "$url" >> "$TEST_DOWNLOAD_LOG"
 [ "${TEST_NETWORK_FAIL:-0}" = 0 ] || exit 22
+if [ "${TEST_REQUIRE_HTTP1:-0}" = 1 ] && [ "$http1" = 0 ]; then exit 16; fi
 cp "$TEST_ASSETS/${url##*/}" "$out"
 ''')
         if os.name == 'nt':
@@ -172,6 +173,20 @@ exec /usr/bin/stat "$@"
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertIn("PAYLOAD-amd64", r.stdout)
 
+    def test_http2_failure_retries_using_http1(self):
+        r = self.run_cli(TEST_REQUIRE_HTTP1="1")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("PAYLOAD-amd64", r.stdout)
+        self.assertEqual(len(self.downloads()), 2)
+
+    def test_http1_retry_still_rejects_wrong_checksum(self):
+        (self.assets / "rockdev-linux-amd64").write_text("#!/bin/sh\necho BAD-PAYLOAD\n")
+        r = self.run_cli(TEST_REQUIRE_HTTP1="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertNotIn("BAD-PAYLOAD", r.stdout)
+        self.assertIn("SHA256 verification failed", r.stderr)
+        self.assertFalse(self.cached().exists())
+
     def test_reject_unsupported_centos(self):
         self.os_file.write_text('ID=centos\nVERSION_ID="9"\n')
         self.assertNotEqual(self.run_cli().returncode, 0)
@@ -182,7 +197,7 @@ exec /usr/bin/stat "$@"
         self.assertNotEqual(r.returncode, 0)
         self.assertNotIn("PAYLOAD", r.stdout)
         self.assertFalse(self.cached().exists())
-        self.assertEqual(len(self.downloads()), 1)
+        self.assertEqual(len(self.downloads()), 2)
 
     def test_wrong_download_hash_never_executes(self):
         (self.assets / "rockdev-linux-amd64").write_text("#!/bin/sh\necho BAD-PAYLOAD\n")
